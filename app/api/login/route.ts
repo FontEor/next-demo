@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   }
 }
 //检查登录状态
-export async function GET(request: NextRequest) {
+export async function GET() {
   const cookieStore = await cookies();
   const token = cookieStore.get("token");
   if (token && token.value === "123456") {

@@ -1,6 +1,32 @@
-import Link from 'next/link';
+"use client";
 
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+const checkLogin = async () => {
+  const res = await fetch("/api/login", {
+    method: "GET",
+  });
+  return res.status === 200;
+};
 export default function Dashboard() {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const verifyLogin = async () => {
+      const isLoggedIn = await checkLogin();
+      if (!isLoggedIn) {
+        router.push("/"); // 未登录时重定向到首页（登录页面）
+      } else {
+        setIsLoading(false);
+      }
+    };
+    verifyLogin();
+  }, [router]);
+
+  if (isLoading) {
+    return <div>正在检查登录状态...</div>; // 显示加载状态
+  }
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -14,10 +40,10 @@ export default function Dashboard() {
         </div>
         <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { label: 'Total Users', value: '1,234', change: '+12%' },
-            { label: 'Revenue', value: '$45,231', change: '+8%' },
-            { label: 'Active Sessions', value: '432', change: '+20%' },
-            { label: 'Conversion Rate', value: '3.2%', change: '+2.1%' },
+            { label: "Total Users", value: "1,234", change: "+12%" },
+            { label: "Revenue", value: "$45,231", change: "+8%" },
+            { label: "Active Sessions", value: "432", change: "+20%" },
+            { label: "Conversion Rate", value: "3.2%", change: "+2.1%" },
           ].map((stat) => (
             <div
               key={stat.label}
