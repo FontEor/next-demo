@@ -9,7 +9,11 @@ export default function proxy(req: NextRequest) {
     return NextResponse.next();
   }
   //如果路径已经包含所支持的语言，则直接返回 例如 /zh/about /zs/home 等
-  if (locales.some((locale: string) => req.nextUrl.pathname.startsWith(`/${locale}`))) {
+  if (
+    locales.some((locale: string) =>
+      req.nextUrl.pathname.startsWith(`/${locale}`),
+    )
+  ) {
     return NextResponse.next();
   }
   // 获取请求头

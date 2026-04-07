@@ -1,18 +1,14 @@
-import { getDictionary } from "@dict/index";
-import SwitchI18n from "./switchI18n";
-export default async function Home({
+import { Suspense } from "react";
+import HomeContent from "./homeContent";
+
+export default function Home({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang);
   return (
-    <div>
-      <SwitchI18n lang={lang} /> {/* 语言切换组件并且传入当前语言 */}
-      <h1>{dictionary.title}</h1>
-      <p>{dictionary.description}</p>
-      <p>{dictionary.keywords}</p>
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+      <HomeContent params={params} />
+    </Suspense>
   );
 }
